@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+  </head>
+  <body>
+    <%- include("../partials/_nav") %>
+    <h1>Categories</h1>
+    <ul>
+      <% categories.forEach(category=> { %>
+
+      <li>
+        <a href="/categories/show/<%= category.id %>"><%= category.name %></a>
+        <form action="/categories/edit/<%= category.id %>" method="GET">
+          <button type="submit">Edit</button>
+        </form>
+        <form action="/categories/delete/<%= category.id %>" method="POST">
+          <button
+            type="submit"
+            onclick="
+              return confirm('Deleting a category will remove all its associated products.');
+            "
+          >
+            Delete
+          </button>
+        </form>
+      </li>
+
+      <% }) %>
+    </ul>
+    <a href="/categories/create">Add a Category</a>
+  </body>
+</html>

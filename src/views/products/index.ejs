@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+  </head>
+  <body>
+    <%- include("../partials/_nav") %>
+    <h1>Products</h1>
+    <ul>
+      <% products.forEach(product=> { %>
+
+      <%- include("_card", {product: product, showLink: true}) %>
+
+      <% }) %>
+    </ul>
+    <a href="/products/create">Add a product</a>
+  </body>
+</html>

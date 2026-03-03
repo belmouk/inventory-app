@@ -1,0 +1,26 @@
+<form action="<%= action %>" method="POST">
+  <label for="name">Name:</label>
+  <input type="text" name="name" id="name" value="<%= oldInput?.name || '' %>" />
+
+  <label for="brand">Brand:</label>
+  <select name="brand" id="brand">
+    <% brands.forEach(brand => { %>
+    <option value="<%= brand.name %>" <%= oldInput?.brand === brand.name && 'selected' %>>
+      <%= brand.name %>
+    </option>
+    <% }) %>
+  </select>
+
+  <label for="category">Category:</label>
+  <select name="category" id="category">
+    <% categories.forEach(category => { %>
+    <option value="<%= category.name %>" <%= oldInput?.category === category.name ? 'selected' : '' %>>
+      <%= category.name %>
+    </option>
+    <% }) %>
+  </select>
+
+  <label for="quantity">Quantity:</label>
+  <input type="number" name="quantity" id="quantity" value="<%= oldInput?.quantity || 0 %>" />
+  <button type="submit"><%= buttonText %></button>
+</form>
