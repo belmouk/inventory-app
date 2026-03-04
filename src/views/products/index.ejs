@@ -16,5 +16,22 @@
       <% }) %>
     </ul>
     <a href="/products/create">Add a product</a>
+
+    <script>
+      const delForms = document.querySelectorAll('.delete-form');
+      delForms.forEach((delForm) => {
+        delForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const confirmed = confirm('Are you sure you want to proceed with the action?');
+          if (!confirmed) return;
+          const password = prompt('Enter password');
+          if (password === '1234') {
+            delForm.submit();
+          } else {
+            alert('Password is incorrect.');
+          }
+        });
+      });
+    </script>
   </body>
 </html>
